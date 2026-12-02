@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: oltp
+    description: Tables OLTP normalisées, exposées en lecture seule par postgres_fdw.
+    schema: oltp_source
+    tables:
+      - name: categories
+        columns:
+          - name: categorie_id
+            data_tests: [unique, not_null]
+          - name: libelle
+            data_tests: [not_null]
+      - name: clients
+        columns:
+          - name: client_id
+            data_tests: [unique, not_null]
+          - name: email
+            data_tests: [not_null]
+      - name: produits
+        columns:
+          - name: produit_id
+            data_tests: [unique, not_null]
+          - name: categorie_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('oltp', 'categories')
+                  field: categorie_id
+      - name: ventes
+        columns:
+          - name: vente_id
+            data_tests: [unique, not_null]
+          - name: client_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('oltp', 'clients')
+                  field: client_id
+          - name: produit_id
+            data_tests:
+              - not_null
+              - relationships:
+                  to: source('oltp', 'produits')
+                  field: produit_id
+

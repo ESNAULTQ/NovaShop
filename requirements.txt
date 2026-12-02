@@ -1,0 +1,6 @@
+pandas==2.2.3
+psycopg[binary]==3.2.3
+pytest==8.3.4
+dbt-core==1.9.1
+dbt-postgres==1.9.0
+

@@ -1,0 +1,23 @@
+FROM apache/airflow:slim-3.4.0-python3.12
+
+ARG AIRFLOW_VERSION=3.4.0
+
+COPY requirements-airflow.txt /tmp/requirements-airflow.txt
+RUN pip install --no-cache-dir \
+    "apache-airflow==${AIRFLOW_VERSION}" \
+    -r /tmp/requirements-airflow.txt
+
+USER root
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends curl git postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --chown=airflow:root etl /opt/novashop/etl
+COPY --chown=airflow:root dbt /opt/novashop/dbt
+COPY --chown=airflow:root pytest.ini /opt/novashop/pytest.ini
+
+ENV PYTHONPATH=/opt/novashop \
+    NOVASHOP_ROOT=/opt/novashop \
+    DBT_PROFILES_DIR=/opt/novashop/dbt
+
+USER airflow

@@ -1,0 +1,17 @@
+FROM postgres:16.6-bookworm
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends cron ca-certificates util-linux \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY infra/backup/entrypoint.sh /usr/local/bin/backup-entrypoint.sh
+COPY infra/backup/backup_runner.sh /usr/local/bin/backup_runner.sh
+COPY infra/backup/restore_test.sh /usr/local/bin/restore_test.sh
+COPY infra/backup/novashop-backup.cron /etc/cron.d/novashop-backup
+
+RUN chmod 0755 /usr/local/bin/backup-entrypoint.sh \
+        /usr/local/bin/backup_runner.sh /usr/local/bin/restore_test.sh \
+    && chmod 0644 /etc/cron.d/novashop-backup
+
+ENTRYPOINT ["/usr/local/bin/backup-entrypoint.sh"]
+CMD ["cron", "-f"]

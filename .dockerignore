@@ -1,0 +1,15 @@
+.git
+.env
+.venv
+__pycache__
+.pytest_cache
+logs
+rejets
+backups
+docs
+lot1
+lot2
+Brief_NovaShop.pdf
+airflow/logs
+metabase-data
+

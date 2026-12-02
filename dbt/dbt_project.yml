@@ -1,0 +1,26 @@
+name: novashop
+version: "1.0.0"
+config-version: 2
+
+profile: novashop
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  novashop:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: olap
+      +materialized: table
+
+snapshots:
+  novashop:
+    +target_schema: snapshots
+
